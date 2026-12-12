@@ -260,7 +260,7 @@ private val deliveryReport =
         try {
             if (crashInDeliveryCallback.value) {
                 val nothing: String? = null
-                nothing!!.length
+                val _ = nothing!!.length
             }
             val error = record.err
             val topic = rd_kafka_topic_name(record.rkt)?.toKString() ?: "<unknown topic>"
@@ -612,7 +612,7 @@ internal class NativeKafkaProducer(
                 val said = "${record.topic}: ${rd_kafka_err2str(error)?.toKString()}"
                 throw fencedOrNull(error, said) ?: KafkaProduceException(said)
             }
-            backpressureWaits.addAndGet(1)
+            val _ = backpressureWaits.addAndGet(1)
             // The poll is what drains the queue; the delay is what makes this a suspension rather
             // than a spin. Neither blocks the thread.
             rd_kafka_poll(handle, 0)

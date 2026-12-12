@@ -322,8 +322,10 @@ case "${1:-}" in
   records)
     # The consumer's third party (B-36): ci/harness/Records.java on the Kafka distribution's own client,
     # run on this host against the published port. The jars are the ones Gradle already resolved for
-    # the JVM arm, pinned to the same version - kafkakn itself is not on the classpath.
-    CLIENTS=$(find "$HOME/.gradle/caches/modules-2" -name 'kafka-clients-4.3.1.jar' | head -1)
+    # the JVM arm, pinned to the same version - kafkakn itself is not on the classpath. The version is the
+    # catalogue's: a literal here outlived the move to 4.4.0 and found the old jar only while a cache kept it.
+    clients_version=$(sed -n 's/^kafka-clients = "\(.*\)"$/\1/p' "$HERE/../../gradle/libs.versions.toml")
+    CLIENTS=$(find "$HOME/.gradle/caches/modules-2" -name "kafka-clients-$clients_version.jar" | head -1)
     SLF4J=$(find "$HOME/.gradle/caches/modules-2" -name 'slf4j-api-*.jar' | sort | tail -1)
     [ -n "$CLIENTS" ] && [ -n "$SLF4J" ] || { echo "records: kafka-clients or slf4j-api is not in the Gradle cache" >&2; exit 1; }
     mode=$2

@@ -429,13 +429,19 @@ internal class NativeKafkaConsumer(
         committedNow(listOf(partition))[partition]?.let { return it }
         val (low, high) = watermarks(partition)
         return when (val reset = properties["auto.offset.reset"] ?: "latest") {
-            "earliest", "smallest", "beginning" -> low
+            "earliest", "smallest", "beginning" -> {
+                low
+            }
 
-            "latest", "largest", "end" -> high
+            "latest", "largest", "end" -> {
+                high
+            }
 
-            else -> throw IllegalStateException(
-                "position: nothing committed for $partition, and auto.offset.reset=$reset",
-            )
+            else -> {
+                throw IllegalStateException(
+                    "position: nothing committed for $partition, and auto.offset.reset=$reset",
+                )
+            }
         }
     }
 
@@ -583,8 +589,8 @@ internal class NativeKafkaConsumer(
                     // the caller after the listener gave them up: dropped, as the Java client drops a revoked
                     // partition's fetched records. Seen once, 486 records, when B-68 had looked for it and not (B-100).
                     if (records.isNotEmpty()) {
-                        rebalancesMidDrain.addAndGet(1)
-                        recordsGivenUpMidDrain.addAndGet(dropGivenUp(records, bridge.givenUp).toLong())
+                        val _ = rebalancesMidDrain.addAndGet(1)
+                        val _ = recordsGivenUpMidDrain.addAndGet(dropGivenUp(records, bridge.givenUp).toLong())
                     }
                     bridge.givenUp.clear()
                 }

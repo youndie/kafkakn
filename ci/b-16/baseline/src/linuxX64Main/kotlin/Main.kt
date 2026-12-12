@@ -7,6 +7,7 @@ import kotlinx.coroutines.runBlocking
  * — and it has to do the same something the downstream build does, or the difference between the two `ldd`
  * sets has more than one possible cause.
  */
-fun main() = runBlocking {
-    println("kafkakn ldd baseline")
-}
+fun main() =
+    runBlocking {
+        println("kafkakn ldd baseline")
+    }

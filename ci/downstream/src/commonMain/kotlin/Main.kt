@@ -12,34 +12,37 @@ import kotlinx.coroutines.runBlocking
  * finding goes back into kafkakn's backlog, which is the whole point of having a caller that is not
  * the library's own suite.
  */
-fun main(args: Array<String>) = runBlocking {
-    val bootstrap = args.getOrElse(0) { "127.0.0.1:9092" }
-    val topic = args.getOrElse(1) { "kafkakn" }
-    val stamp = args.getOrElse(2) { "downstream" }
-    val count = args.getOrElse(3) { "50" }.toInt()
+fun main(args: Array<String>) =
+    runBlocking {
+        val bootstrap = args.getOrElse(0) { "127.0.0.1:9092" }
+        val topic = args.getOrElse(1) { "kafkakn" }
+        val stamp = args.getOrElse(2) { "downstream" }
+        val count = args.getOrElse(3) { "50" }.toInt()
 
-    val producer = kafkaProducer(
-        ProducerConfig(
-            "bootstrap.servers" to bootstrap,
-            "acks" to "all",
-        ),
-    )
-    try {
-        var lastPartition = -1
-        repeat(count) { index ->
-            val metadata = producer.send(
-                ProducerRecord(
-                    topic = topic,
-                    value = "$stamp:$index".encodeToByteArray(),
-                    key = "k$index".encodeToByteArray(),
-                    headers = listOf(RecordHeader("from", stamp.encodeToByteArray())),
+        val producer =
+            kafkaProducer(
+                ProducerConfig(
+                    "bootstrap.servers" to bootstrap,
+                    "acks" to "all",
                 ),
             )
-            lastPartition = metadata.partition
+        try {
+            var lastPartition = -1
+            repeat(count) { index ->
+                val metadata =
+                    producer.send(
+                        ProducerRecord(
+                            topic = topic,
+                            value = "$stamp:$index".encodeToByteArray(),
+                            key = "k$index".encodeToByteArray(),
+                            headers = listOf(RecordHeader("from", stamp.encodeToByteArray())),
+                        ),
+                    )
+                lastPartition = metadata.partition
+            }
+            producer.flush()
+            println("sent $count records as $stamp, last partition $lastPartition")
+        } finally {
+            producer.close()
         }
-        producer.flush()
-        println("sent $count records as $stamp, last partition $lastPartition")
-    } finally {
-        producer.close()
     }
-}
