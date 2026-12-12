@@ -65,8 +65,9 @@ class NativeFlushSeamTest {
                                     } catch (expected: Exception) {
                                         // `Local: Message timed out`: the fixture working as intended -
                                         // counted, and every one of them has to happen.
-                                        timedOut.incrementAndGet()
-                                        firstFailure.compareAndSet(null, expected.message)
+                                        val _ = timedOut.incrementAndGet()
+                                        // Only the first failure is kept: a later one losing the race is the point.
+                                        val _ = firstFailure.compareAndSet(null, expected.message)
                                     }
                                 }
                             }

@@ -83,7 +83,7 @@ class OAuthBearerTest {
             val producer =
                 kafkaProducer(
                     oauthConfig {
-                        issued.incrementAndFetch()
+                        val _ = issued.incrementAndFetch()
                         token(lifetime = 12.seconds)
                     },
                 )
