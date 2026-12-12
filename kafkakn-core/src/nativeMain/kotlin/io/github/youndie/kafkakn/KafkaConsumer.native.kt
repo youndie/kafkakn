@@ -429,13 +429,19 @@ internal class NativeKafkaConsumer(
         committedNow(listOf(partition))[partition]?.let { return it }
         val (low, high) = watermarks(partition)
         return when (val reset = properties["auto.offset.reset"] ?: "latest") {
-            "earliest", "smallest", "beginning" -> low
+            "earliest", "smallest", "beginning" -> {
+                low
+            }
 
-            "latest", "largest", "end" -> high
+            "latest", "largest", "end" -> {
+                high
+            }
 
-            else -> throw IllegalStateException(
-                "position: nothing committed for $partition, and auto.offset.reset=$reset",
-            )
+            else -> {
+                throw IllegalStateException(
+                    "position: nothing committed for $partition, and auto.offset.reset=$reset",
+                )
+            }
         }
     }
 

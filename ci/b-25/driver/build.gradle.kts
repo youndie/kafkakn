@@ -16,7 +16,9 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.youndie.kafkakn:kafkakn-core:${providers.gradleProperty("kafkakn.version").get()}")
+            implementation(
+                "io.github.youndie.kafkakn:kafkakn-core:${providers.gradleProperty("kafkakn.version").get()}",
+            )
         }
     }
 }
