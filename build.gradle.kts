@@ -4,6 +4,7 @@ plugins {
     // and the publication come from these.
     alias(libs.plugins.sborkaKmp) apply false
     alias(libs.plugins.sborkaLint) apply false
+    alias(libs.plugins.sborkaMutation) apply false
     alias(libs.plugins.sborkaPublish) apply false
 }
 
