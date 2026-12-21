@@ -206,9 +206,11 @@ verdict.
 
 <!-- BEGIN INDEX -->
 
-## Open (0)
+## Open (1)
 
-No open tasks.
+| Task | | Priority | Size | Blocked by |
+|---|---|---|---|---|
+| [B-106](docs/backlog/B-106-mutation-survivors.md) `[ ]` | Run kaputt over the admin fixes against the fixture broker, and pin what survives | P3 | S | - |
 
 ## Closed (105)
 
